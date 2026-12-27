@@ -99,3 +99,71 @@ GitHub: [dhyeytrivediljcca-gif](https://github.com/dhyeytrivediljcca-gif)
 ---
 
 *Built with React and Tailwind CSS.*
+
+## Task: React Router, Forms & API Integration
+
+### Overview
+Implemented a multi-page React application using React Router, controlled forms with validation, and GitHub REST API integration to fetch and display public repositories.
+
+### Features
+
+**1. React Router**
+- Implemented client-side routing using `react-router-dom`.
+- Created four pages:
+  - Home
+  - Projects
+  - Contact
+  - GitHub
+
+**2. Controlled Contact Form**
+- Managed form inputs using React `useState`.
+- Implemented form validation.
+- Added required field validation.
+- Validated email format.
+- Added minimum message length validation.
+- Displayed success and error messages.
+
+**3. GitHub REST API Integration**
+- Integrated the GitHub REST API to fetch public repositories.
+- Used `useEffect` to fetch repository data when the component loads.
+- Used `useState` to manage repository data.
+- Displayed repository information dynamically using `.map()`.
+
+**4. Repository Details**
+- Repository name
+- Description
+- Programming language
+- Stars count
+- Forks count
+- Last updated date
+- Direct repository links
+
+**5. API States**
+- Loading state while fetching data.
+- Error handling if the API request fails.
+- Empty state when no repositories are available.
+
+**6. UI & Responsiveness**
+- Responsive repository cards.
+- Light and dark theme support.
+- Mobile-friendly layout.
+
+### Technologies Used
+- React.js
+- JavaScript (ES6+)
+- React Router DOM
+- Tailwind CSS
+- GitHub REST API
+- HTML5
+- CSS3
+
+### Learning Outcomes
+- Understanding React Router and client-side navigation.
+- Working with controlled components and form validation.
+- Understanding React Hooks (`useState` and `useEffect`).
+- Fetching and displaying data from external APIs.
+- Handling asynchronous operations, loading states, and errors.
+
+### Submission
+- GitHub Repository: [Add your repository URL]
+- Screenshot: GitHub repositories page showing fetched API data.
