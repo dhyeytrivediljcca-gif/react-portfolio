@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import { useState } from "react";
 
 function Navbar({ theme, setTheme }) {
@@ -21,23 +21,18 @@ function Navbar({ theme, setTheme }) {
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-6">
+  <Link to="/">Home</Link>
+  <Link to="/projects">Projects</Link>
+  <Link to="/contact">Contact</Link>
+  <Link to="/github">GitHub</Link>
 
-         <a href="#home" className="hover:text-blue-500 transition-colors duration-300">Home</a>
-          <a href="#skills" className="hover:text-blue-500 transition-colors duration-300">Skills</a>
-        <a href="#projects" className="hover:text-blue-500 transition-colors duration-300">Projects</a>
-        <a href="#contact" className="hover:text-blue-500 transition-colors duration-300">Contact</a>
-
-          <button
-            onClick={() =>
-              setTheme(theme === "dark" ? "light" : "dark")
-            }
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg"
-          >
-            {theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode"}
-          </button>
-
-        </div>
-
+  <button
+    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+    className="bg-blue-600 text-white px-4 py-2 rounded-lg"
+  >
+    {theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode"}
+  </button>
+</div>
         {/* Mobile Buttons */}
         <div className="flex items-center gap-3 md:hidden">
 
@@ -72,28 +67,18 @@ function Navbar({ theme, setTheme }) {
       </div>
 
       {/* Mobile Menu */}
-      {isMenuOpen && (
-        <div className="flex flex-col gap-5 mt-6 md:hidden">
-
-          <a href="#home" onClick={() => setIsMenuOpen(false)}>
-            Home
-          </a>
-
-          <a href="#skills" onClick={() => setIsMenuOpen(false)}>
-            Skills
-          </a>
-
-          <a href="#projects" onClick={() => setIsMenuOpen(false)}>
-            Projects
-          </a>
-
-          <a href="#contact" onClick={() => setIsMenuOpen(false)}>
-            Contact
-          </a>
-
-        </div>
-      )}
-
+     {isMenuOpen && (
+  <div className={`flex flex-col gap-5 mt-6 p-5 rounded-xl md:hidden ${
+    theme === "dark"
+      ? "bg-slate-800 text-white"
+      : "bg-slate-100 text-slate-900"
+  }`}>
+    <Link to="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
+    <Link to="/projects" onClick={() => setIsMenuOpen(false)}>Projects</Link>
+    <Link to="/contact" onClick={() => setIsMenuOpen(false)}>Contact</Link>
+    <Link to="/github" onClick={() => setIsMenuOpen(false)}>GitHub</Link>
+  </div>
+)}
     </nav>
   );
 }
